@@ -1,11 +1,9 @@
 import { useState } from 'react'
 
 const screenshots = [
-  { src: '/screenshots/screenshot1.jpg', label: 'In-Game View 1' },
-  { src: '/screenshots/screenshot2.jpg', label: 'In-Game View 2' },
-  { src: '/screenshots/screenshot3.jpg', label: 'In-Game View 3' },
-  { src: '/screenshots/screenshot4.jpg', label: 'In-Game View 4' },
-  { src: '/screenshots/screenshot5.jpg', label: 'In-Game View 5' },
+  { src: '/screenshots/screenshot1.jpg', label: 'Interactive Dissection' },
+  { src: '/screenshots/screenshot2.jpg', label: 'Layer Controls' },
+  { src: '/screenshots/screenshot3.jpg', label: 'Organ Extraction' },
 ]
 
 function Shot({ shot, onClick, className = '', style = {} }) {
@@ -42,7 +40,7 @@ export default function Gallery() {
   const next = () => setLightbox((l) => (l + 1) % screenshots.length)
 
   return (
-    <section id="gallery" className="relative py-32 overflow-hidden">
+    <section id="gallery" className="relative py-16 lg:py-24 overflow-hidden">
       <div className="absolute inset-0 grid-bg opacity-20" />
 
       <div className="max-w-7xl mx-auto px-6 relative z-10">
@@ -59,30 +57,27 @@ export default function Gallery() {
           </p>
         </div>
 
-        {/* Masonry-style grid */}
-        <div className="reveal grid grid-cols-2 lg:grid-cols-3 gap-4">
+        {/* Compact 3-image layout */}
+        <div className="reveal grid grid-cols-1 lg:grid-cols-3 gap-4 h-auto lg:h-[400px]">
           {/* Large hero shot */}
           <Shot
             shot={screenshots[0]}
             onClick={() => setLightbox(0)}
-            className="col-span-2 lg:col-span-2"
-            style={{ minHeight: '320px' }}
+            className="lg:col-span-2 lg:row-span-2"
+            style={{ minHeight: '300px', height: '100%' }}
           />
-          {/* Tall right shot */}
+          {/* Top right shot */}
           <Shot
             shot={screenshots[1]}
             onClick={() => setLightbox(1)}
-            style={{ minHeight: '320px' }}
+            style={{ minHeight: '190px', height: '100%' }}
           />
-          {/* Bottom 3 equal */}
-          {screenshots.slice(2).map((shot, i) => (
-            <Shot
-              key={i}
-              shot={shot}
-              onClick={() => setLightbox(i + 2)}
-              style={{ minHeight: '200px' }}
-            />
-          ))}
+          {/* Bottom right shot */}
+          <Shot
+            shot={screenshots[2]}
+            onClick={() => setLightbox(2)}
+            style={{ minHeight: '190px', height: '100%' }}
+          />
         </div>
       </div>
 

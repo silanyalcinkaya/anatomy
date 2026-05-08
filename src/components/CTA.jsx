@@ -1,13 +1,35 @@
-import { useState, Suspense } from 'react'
-import GLBViewer from '../canvas/GLBViewer'
+import { useState } from 'react'
 
 export default function CTA() {
   const [form, setForm] = useState({ name: '', institution: '', email: '', role: '' })
   const [submitted, setSubmitted] = useState(false)
+  const [loading, setLoading] = useState(false)
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    setSubmitted(true)
+    setLoading(true)
+    try {
+      await fetch("https://formsubmit.co/ajax/slnylcnkya2000@gmail.com", {
+        method: "POST",
+        headers: { 
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+            _subject: "New Anatomiq VR Demo Request",
+            Name: form.name,
+            Email: form.email,
+            Institution: form.institution,
+            Role: form.role
+        })
+      });
+      setSubmitted(true)
+    } catch (err) {
+      console.error(err)
+      setSubmitted(true)
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
@@ -32,31 +54,6 @@ export default function CTA() {
               Book a 30-minute live demo with our team. We'll show you ANATOMIQ running
               inside your institution's VR setup — or on ours if you don't have one yet.
             </p>
-
-            <div className="flex flex-col gap-4 mb-10">
-              {[
-                { icon: '●', text: 'Free 30-minute live demo, no commitment' },
-                { icon: '●', text: 'Custom content mapping to your curriculum' },
-                { icon: '●', text: 'Pricing tailored to your student count' },
-                { icon: '●', text: 'Full technical support during pilot period' },
-              ].map((item, i) => (
-                <div key={i} className="flex items-center gap-3">
-                  <span className="text-[#38BDF8] text-xs">◆</span>
-                  <span className="text-[#94A3B8] text-sm">{item.text}</span>
-                </div>
-              ))}
-            </div>
-
-            {/* Mini 3D model */}
-            <div className="relative h-[280px] rounded-2xl overflow-hidden border border-[rgba(14,165,233,0.15)]"
-              style={{ background: 'radial-gradient(ellipse at center, rgba(14,165,233,0.06), transparent)' }}>
-              <Suspense fallback={null}>
-                <GLBViewer url="/models/vascular.glb" scale={1.2} autoRotate={true} height="100%" controls={false} floatIntensity={0.8} />
-              </Suspense>
-              <div className="absolute top-3 left-3 glass-card rounded-lg px-2.5 py-1 text-xs font-display text-[#FB923C]">
-                VASCULAR SYSTEM
-              </div>
-            </div>
           </div>
 
           {/* Right — Form */}
@@ -111,13 +108,14 @@ export default function CTA() {
 
                   <button
                     type="submit"
-                    className="neon-btn w-full py-4 rounded-xl font-display font-bold text-white cursor-pointer text-sm tracking-wide mt-2"
+                    disabled={loading}
+                    className="neon-btn w-full py-4 rounded-xl font-display font-bold text-white cursor-pointer text-sm tracking-wide mt-2 disabled:opacity-50 disabled:cursor-not-allowed"
                     style={{
                       background: 'linear-gradient(135deg, #0EA5E9, #8B5CF6)',
                       boxShadow: '0 0 30px rgba(14,165,233,0.35)',
                     }}
                   >
-                    Book My Free Demo
+                    {loading ? 'Sending...' : 'Book My Free Demo'}
                   </button>
                 </div>
 

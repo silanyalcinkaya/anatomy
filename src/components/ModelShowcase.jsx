@@ -1,80 +1,23 @@
 import { useState, Suspense } from 'react'
 import GLBViewer from '../canvas/GLBViewer'
 
-const featuredModels = [
-  {
-    id: 'skeleton',
-    label: 'Human Skeleton',
-    file: '/models/skeleton.glb',
-    desc: 'Complete 206-bone skeletal system with full joint articulation.',
-    tag: 'Skeletal System',
-    color: '#38BDF8',
-    scale: 1.2,
-  },
-  {
-    id: 'musculature',
-    label: 'Musculature',
-    file: '/models/musculature.glb',
-    desc: 'Over 650 skeletal muscles with origin, insertion, and action data.',
-    tag: 'Muscular System',
-    color: '#F43F5E',
-    scale: 1.3,
-  },
-  {
-    id: 'vascular',
-    label: 'Vascular Blueprint',
-    file: '/models/vascular.glb',
-    desc: 'Full arterial and venous tree from aorta to capillary-level detail.',
-    tag: 'Cardiovascular',
-    color: '#FB923C',
-    scale: 1.2,
-  },
-  {
-    id: 'heart',
-    label: 'Anatomical Heart',
-    file: '/models/heart.glb',
-    desc: 'Detailed four-chamber heart model with coronary vessels and valves.',
-    tag: 'Cardiovascular',
-    color: '#F43F5E',
-    scale: 1.4,
-  },
-  {
-    id: 'lung',
-    label: 'Lungs',
-    file: '/models/lung.glb',
-    desc: 'Bilateral lung model with bronchial tree and alveolar detail.',
-    tag: 'Respiratory System',
-    color: '#A78BFA',
-    scale: 1.3,
-  },
-  {
-    id: 'liver',
-    label: 'Liver',
-    file: '/models/liver.glb',
-    desc: 'Detailed liver model with hepatic vasculature and lobar anatomy.',
-    tag: 'Digestive System',
-    color: '#FB923C',
-    scale: 1.4,
-  },
-]
-
 const allModels = [
-  { id: 'skeleton',     label: 'Human Skeleton',    file: '/models/skeleton.glb',     tag: 'Skeletal',      color: '#38BDF8' },
-  { id: 'musculature',  label: 'Musculature',        file: '/models/musculature.glb',  tag: 'Muscular',      color: '#F43F5E' },
-  { id: 'vascular',     label: 'Vascular System',    file: '/models/vascular.glb',     tag: 'Cardiovascular',color: '#FB923C' },
-  { id: 'male_figure',  label: 'Full Male Figure',   file: '/models/male_figure.glb',  tag: 'Full Anatomy',  color: '#8B5CF6' },
-  { id: 'heart',        label: 'Anatomical Heart',   file: '/models/heart.glb',        tag: 'Cardiovascular',color: '#F43F5E' },
-  { id: 'intestines',   label: 'Intestines',         file: '/models/intestines.glb',   tag: 'Digestive',     color: '#10B981' },
-  { id: 'colon',        label: 'Colon & Rectum',     file: '/models/colon.glb',        tag: 'Digestive',     color: '#10B981' },
-  { id: 'lung',         label: 'Lungs',              file: '/models/lung.glb',         tag: 'Respiratory',   color: '#A78BFA' },
-  { id: 'lung_surface', label: 'Lung Surface',       file: '/models/lung_surface.glb', tag: 'Respiratory',   color: '#A78BFA' },
-  { id: 'liver',        label: 'Liver',              file: '/models/liver.glb',        tag: 'Digestive',     color: '#FB923C' },
-  { id: 'stomach',      label: 'Stomach & Esophagus',file: '/models/stomach.glb',      tag: 'Digestive',     color: '#10B981' },
-  { id: 'dragon_head',  label: 'VR World Asset',     file: '/models/dragon_head.glb',  tag: 'Game Asset',    color: '#F59E0B' },
+  { id: 'skeleton',     label: 'Human Skeleton',    file: '/models/skeleton.glb',     tag: 'Skeletal System',      color: '#38BDF8', desc: 'Complete 206-bone skeletal system with full joint articulation.', scale: 1.2 },
+  { id: 'musculature',  label: 'Musculature',        file: '/models/musculature.glb',  tag: 'Muscular System',      color: '#F43F5E', desc: 'Over 650 skeletal muscles with origin, insertion, and action data.', scale: 1.3 },
+  { id: 'vascular',     label: 'Vascular Blueprint',file: '/models/vascular.glb',     tag: 'Cardiovascular',       color: '#FB923C', desc: 'Full arterial and venous tree from aorta to capillary-level detail.', scale: 1.2 },
+  { id: 'male_figure',  label: 'Full Male Figure',   file: '/models/male_figure.glb',  tag: 'Full Anatomy',         color: '#8B5CF6', desc: 'Complete male anatomical figure with superficial structures.', scale: 1.1 },
+  { id: 'heart',        label: 'Anatomical Heart',   file: '/models/heart.glb',        tag: 'Cardiovascular',       color: '#F43F5E', desc: 'Detailed four-chamber heart model with coronary vessels and valves.', scale: 1.4 },
+  { id: 'intestines',   label: 'Intestines',         file: '/models/intestines.glb',   tag: 'Digestive System',     color: '#10B981', desc: 'Small and large intestines with mesenteric attachments.', scale: 1.2 },
+  { id: 'colon',        label: 'Colon & Rectum',     file: '/models/colon.glb',        tag: 'Digestive System',     color: '#10B981', desc: 'Detailed model of the large intestine, rectum, and anal canal.', scale: 1.3 },
+  { id: 'lung',         label: 'Lungs',              file: '/models/lung.glb',         tag: 'Respiratory System',   color: '#A78BFA', desc: 'Bilateral lung model with bronchial tree and alveolar detail.', scale: 1.3 },
+  { id: 'lung_surface', label: 'Lung Surface',       file: '/models/lung_surface.glb', tag: 'Respiratory System',   color: '#A78BFA', desc: 'Detailed exterior surface anatomy of the human lungs.', scale: 1.3 },
+  { id: 'liver',        label: 'Liver',              file: '/models/liver.glb',        tag: 'Digestive System',     color: '#FB923C', desc: 'Detailed liver model with hepatic vasculature and lobar anatomy.', scale: 1.4 },
+  { id: 'stomach',      label: 'Stomach & Esophagus',file: '/models/stomach.glb',      tag: 'Digestive System',     color: '#10B981', desc: 'Upper gastrointestinal tract featuring stomach and lower esophagus.', scale: 1.3 },
+  { id: 'dragon_head',  label: 'VR World Asset',     file: '/models/dragon_head.glb',  tag: 'Game Asset',           color: '#F59E0B', desc: 'High-poly dragon head model for VR environment testing.', scale: 1.0 },
 ]
 
 export default function ModelShowcase() {
-  const [active, setActive] = useState(featuredModels[0])
+  const [active, setActive] = useState(allModels[0])
 
   return (
     <section id="models" className="relative py-32 overflow-hidden">
@@ -100,16 +43,16 @@ export default function ModelShowcase() {
         {/* Main interactive viewer */}
         <div className="reveal grid lg:grid-cols-5 gap-6 mb-12">
           {/* Tab list */}
-          <div className="lg:col-span-1 flex lg:flex-col gap-2 overflow-x-auto lg:overflow-visible pb-2 lg:pb-0 lg:max-h-[520px] lg:overflow-y-auto">
-            {featuredModels.map((m) => (
+          <div className="lg:col-span-1 glass-card rounded-2xl p-4 flex lg:flex-col gap-2 overflow-x-auto lg:overflow-hidden pb-2 lg:pb-4 lg:max-h-[520px]">
+            <div className="flex lg:flex-col gap-2 w-full lg:overflow-y-auto pr-2">
+              {allModels.map((m) => (
               <button
                 key={m.id}
                 onClick={() => setActive(m)}
-                className={`flex-shrink-0 lg:w-full text-left rounded-xl p-3.5 transition-all duration-300 cursor-pointer border ${
-                  active.id === m.id
+                className={`flex-shrink-0 lg:w-full text-left rounded-xl p-3.5 transition-all duration-300 cursor-pointer border ${active.id === m.id
                     ? 'glass-card'
                     : 'border-transparent hover:bg-[rgba(255,255,255,0.02)]'
-                }`}
+                  }`}
                 style={active.id === m.id ? { borderColor: `${m.color}40` } : { borderColor: 'transparent' }}
               >
                 <div className="text-xs font-semibold mb-0.5 font-display"
@@ -121,6 +64,7 @@ export default function ModelShowcase() {
                 </div>
               </button>
             ))}
+            </div>
           </div>
 
           {/* 3D Canvas */}
@@ -179,44 +123,6 @@ export default function ModelShowcase() {
           </div>
         </div>
 
-        {/* Full model grid — all 12 */}
-        <div className="reveal">
-          <h3 className="font-display font-bold text-white text-lg mb-5 text-center">
-            Full Library{' '}
-            <span className="text-[#64748B] font-normal text-sm ml-1">12 models</span>
-          </h3>
-          <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3">
-            {allModels.map((m) => (
-              <button
-                key={m.id}
-                onClick={() => {
-                  const featured = featuredModels.find(f => f.id === m.id)
-                  if (featured) {
-                    setActive(featured)
-                    document.getElementById('models')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-                  } else {
-                    setActive({ ...m, desc: `${m.label} — 3D anatomy model`, scale: 1.3 })
-                    document.getElementById('models')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-                  }
-                }}
-                className={`glass-card rounded-xl p-3 text-center group cursor-pointer hover:scale-105 transition-all duration-200 border ${
-                  active.id === m.id ? '' : 'border-transparent'
-                }`}
-                style={{ borderColor: active.id === m.id ? `${m.color}50` : undefined }}
-              >
-                <div className="w-8 h-8 rounded-lg mx-auto mb-2 flex items-center justify-center"
-                  style={{ background: `${m.color}15` }}>
-                  <div className="w-2 h-2 rounded-full" style={{ background: m.color }} />
-                </div>
-                <div className="text-[10px] font-display font-medium leading-tight"
-                  style={{ color: active.id === m.id ? m.color : '#64748B' }}>
-                  {m.label}
-                </div>
-                <div className="text-[9px] text-[#334155] mt-0.5">{m.tag}</div>
-              </button>
-            ))}
-          </div>
-        </div>
       </div>
     </section>
   )

@@ -37,34 +37,34 @@ const stats = [
 
 export default function Statistics() {
   return (
-    <section id="stats" className="relative py-32 overflow-hidden">
+    <section id="stats" className="relative py-16 lg:py-24 overflow-hidden">
       {/* Background gradient */}
       <div className="absolute inset-0"
         style={{ background: 'linear-gradient(180deg, transparent, rgba(14,165,233,0.04), transparent)' }} />
       <div className="absolute inset-0 grid-bg opacity-20" />
 
       <div className="max-w-7xl mx-auto px-6 relative z-10">
-        <div className="text-center mb-20 reveal">
-          <span className="inline-block text-xs font-semibold uppercase tracking-widest text-[#10B981] mb-4 px-4 py-1.5 rounded-full border border-[rgba(16,185,129,0.3)] bg-[rgba(16,185,129,0.05)]">
+        <div className="text-center mb-12 lg:mb-16 reveal">
+          <span className="inline-block text-xs font-semibold uppercase tracking-widest text-[#10B981] mb-3 px-4 py-1.5 rounded-full border border-[rgba(16,185,129,0.3)] bg-[rgba(16,185,129,0.05)]">
             Research & Impact
           </span>
-          <h2 className="font-display text-4xl md:text-5xl font-bold text-white mt-4">
+          <h2 className="font-display text-4xl md:text-5xl font-bold text-white mt-3">
             The Data Speaks{' '}
             <span className="section-title">for Itself</span>
           </h2>
-          <p className="text-[#94A3B8] text-lg mt-6 max-w-xl mx-auto">
+          <p className="text-[#94A3B8] text-lg mt-4 max-w-xl mx-auto">
             Global research consistently proves VR outperforms every traditional medical education method.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
           {stats.map((s, i) => (
             <div
               key={i}
-              className="reveal glass-card rounded-2xl p-8 text-center group cursor-default hover:scale-[1.03] transition-all duration-300"
+              className="reveal glass-card rounded-2xl p-5 lg:p-6 text-center group cursor-default hover:scale-[1.03] transition-all duration-300"
               style={{ borderColor: `${s.color}25`, transitionDelay: `${i * 100}ms` }}
             >
-              <div className="mb-4">
+              <div className="mb-3">
                 <StatCounter target={s.value} suffix={s.suffix} color={s.color} />
               </div>
               <div className="font-display font-bold text-white text-lg mb-3">{s.label}</div>
@@ -78,11 +78,11 @@ export default function Statistics() {
         </div>
 
         {/* Bottom quote */}
-        <div className="reveal mt-16 glass-card rounded-2xl p-8 text-center glow-border">
+        <div className="reveal mt-10 lg:mt-12 glass-card rounded-2xl p-6 lg:p-8 text-center glow-border">
           <svg className="w-8 h-8 text-[#38BDF8] mx-auto mb-4 opacity-60" fill="currentColor" viewBox="0 0 24 24">
             <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
           </svg>
-          <p className="text-[#94A3B8] text-lg md:text-xl italic leading-relaxed max-w-3xl mx-auto">
+          <p className="text-[#94A3B8] text-base md:text-lg italic leading-relaxed max-w-3xl mx-auto">
             "VR medical education is not the future — it's the present. Institutions that adopt immersive learning
             today will train demonstrably better clinicians within a single academic year."
           </p>

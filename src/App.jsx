@@ -3,6 +3,7 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
+import Trailer from './components/Trailer'
 import Problem from './components/Problem'
 import Solution from './components/Solution'
 import HowItWorks from './components/HowItWorks'
@@ -60,10 +61,10 @@ export default function App() {
   return (
     <ErrorBoundary>
       <div className="relative min-h-screen overflow-x-hidden" style={{ background: '#04020E' }}>
-        <div className="scan-line" />
         <ScrollReveal />
         <Navbar />
         <Hero />
+        <Trailer />
         <Problem />
         <Solution />
         <HowItWorks />

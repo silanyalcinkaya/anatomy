@@ -1,31 +1,31 @@
 const steps = [
   {
     num: '01',
-    title: 'Institution Onboards',
-    desc: 'Your institution receives dedicated VR lab setup support, LMS integration, and staff training within 2 weeks. We handle everything — hardware, software, and curriculum mapping.',
+    title: 'Navigate & Rotate',
+    desc: 'Use the analog joystick on your left controller to smoothly adjust your viewing angle and find the perfect perspective around the anatomical model.',
     icon: (
       <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
       </svg>
     ),
   },
   {
     num: '02',
-    title: 'Students Enter the Body',
-    desc: 'Students put on a VR headset and are instantly transported inside a photorealistic human body. Instructors guide exploration in real time, highlighting structures and triggering dissection views.',
+    title: 'Grab & Extract',
+    desc: 'Using your right hand, press the wide index trigger button to grab specific organs. Pull them out of the skeletal system to inspect them closely.',
     icon: (
       <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17H3a2 2 0 01-2-2V5a2 2 0 012-2h14a2 2 0 012 2v10a2 2 0 01-2 2h-2" />
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122" />
       </svg>
     ),
   },
   {
     num: '03',
-    title: 'Assess & Progress',
-    desc: 'Built-in assessments measure retention in real time. Instructors receive per-student analytics dashboards. Students track their own mastery of each anatomical system.',
+    title: 'Discover Details',
+    desc: 'While holding any organ, simply press your right thumb button. A detailed, floating information card will instantly appear for that structure.',
     icon: (
       <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
       </svg>
     ),
   },
@@ -42,11 +42,11 @@ export default function HowItWorks() {
             How It Works
           </span>
           <h2 className="font-display text-4xl md:text-5xl font-bold text-white mt-4">
-            From Signup to{' '}
-            <span className="glow-text text-[#38BDF8]">Day One</span>
+            Intuitive VR{' '}
+            <span className="glow-text text-[#38BDF8]">Controls</span>
           </h2>
           <p className="text-[#94A3B8] text-lg mt-6 max-w-xl mx-auto">
-            Implementation is fast, guided, and built around your institution's existing workflow.
+            Master your virtual environment using simple, precise hand movements and gestures.
           </p>
         </div>
 
@@ -75,22 +75,6 @@ export default function HowItWorks() {
           </div>
         </div>
 
-        {/* Bottom CTA pill */}
-        <div className="reveal mt-20 flex justify-center">
-          <div className="glass-card rounded-2xl px-8 py-5 flex items-center gap-6 glow-border">
-            <div className="flex items-center gap-2">
-              <div className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse" />
-              <span className="text-[#94A3B8] text-sm">Average onboarding:</span>
-              <span className="text-white font-semibold text-sm">14 days</span>
-            </div>
-            <div className="w-px h-5 bg-[rgba(14,165,233,0.2)]" />
-            <div className="flex items-center gap-2">
-              <div className="w-2 h-2 rounded-full bg-[#38BDF8] animate-pulse" />
-              <span className="text-[#94A3B8] text-sm">Support:</span>
-              <span className="text-white font-semibold text-sm">24/7 dedicated team</span>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
   )

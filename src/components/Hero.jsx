@@ -31,11 +31,14 @@ export default function Hero() {
   const badgeRef = useRef()
 
   useEffect(() => {
-    const tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
-    tl.from(badgeRef.current, { opacity: 0, y: 20, duration: 0.6, delay: 0.3 })
-      .from(titleRef.current.children, { opacity: 0, y: 60, stagger: 0.15, duration: 0.9 }, '-=0.2')
-      .from(subtitleRef.current, { opacity: 0, y: 30, duration: 0.7 }, '-=0.4')
-      .from(ctaRef.current.children, { opacity: 0, y: 20, stagger: 0.1, duration: 0.6 }, '-=0.3')
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
+      tl.fromTo(badgeRef.current, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, delay: 0.3 })
+        .fromTo(titleRef.current.children, { opacity: 0, y: 60 }, { opacity: 1, y: 0, stagger: 0.15, duration: 0.9 }, '-=0.2')
+        .fromTo(subtitleRef.current, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.7 }, '-=0.4')
+        .fromTo(ctaRef.current.children, { opacity: 0, y: 20 }, { opacity: 1, y: 0, stagger: 0.1, duration: 0.6 }, '-=0.3')
+    })
+    return () => ctx.revert()
   }, [])
 
   return (
@@ -87,7 +90,7 @@ export default function Hero() {
                 Request a Demo
               </a>
               <a
-                href="#solution"
+                href="#trailer"
                 className="neon-btn px-8 py-4 rounded-xl font-semibold text-[#38BDF8] border border-[rgba(14,165,233,0.4)] cursor-pointer flex items-center gap-2"
               >
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
